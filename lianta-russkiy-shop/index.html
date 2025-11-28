@@ -1,0 +1,1092 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Lianta.rus.shop - Учебные материалы по русскому языку</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        /* Сброс стилей и базовые настройки */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4efe9 100%);
+            color: #333;
+            line-height: 1.6;
+        }
+
+        /* Стили для хедера */
+        header {
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            padding: 1.5rem 0;
+            box-shadow: 0 4px 20px rgba(106, 17, 203, 0.3);
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .header-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo i {
+            margin-right: 10px;
+            color: #ffcc00;
+        }
+
+        /* Основной контент */
+        .hero {
+            text-align: center;
+            padding: 5rem 0;
+            background: linear-gradient(135deg, rgba(106, 17, 203, 0.85) 0%, rgba(37, 117, 252, 0.85) 100%), 
+                        url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="100" height="100" viewBox="0 0 100 100"><rect width="100" height="100" fill="%236a11cb"/><path d="M0 0L100 100M100 0L0 100" stroke="%232575fc" stroke-width="2"/></svg>');
+            background-size: cover;
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml;utf8,<svg xmlns="http://www.w3.org/2000/svg" width="60" height="60" viewBox="0 0 60 60"><g fill="none" fill-rule="evenodd"><g fill="%23ffffff" fill-opacity="0.05"><path d="M36,34 L36,56 L34,56 L34,34 L36,34 Z M26,24 L26,56 L24,56 L24,24 L26,24 Z M16,14 L16,56 L14,56 L14,14 L16,14 Z M6,4 L6,56 L4,56 L4,4 L6,4 Z M46,44 L46,56 L44,56 L44,44 L46,44 Z M56,54 L56,56 L54,56 L54,54 L56,54 Z"/></g></g></svg>');
+            animation: float 20s infinite linear;
+        }
+
+        @keyframes float {
+            0% { transform: translateY(0) translateX(0); }
+            100% { transform: translateY(-100px) translateX(-100px); }
+        }
+
+        .hero h1 {
+            font-size: 2.8rem;
+            margin-bottom: 1.5rem;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .hero p {
+            font-size: 1.3rem;
+            max-width: 700px;
+            margin: 0 auto 2rem;
+            font-weight: 300;
+        }
+
+        .cta-button {
+            display: inline-block;
+            padding: 12px 30px;
+            background: linear-gradient(135deg, #ffcc00 0%, #ff9900 100%);
+            color: #333;
+            border-radius: 50px;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 1.1rem;
+            box-shadow: 0 4px 15px rgba(255, 153, 0, 0.4);
+            transition: all 0.3s ease;
+        }
+
+        .cta-button:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 153, 0, 0.6);
+        }
+
+        .products-section {
+            padding: 5rem 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 3rem;
+            font-size: 2.2rem;
+            color: #2c3e50;
+            position: relative;
+            display: inline-block;
+            left: 50%;
+            transform: translateX(-50%);
+        }
+
+        .section-title::after {
+            content: "";
+            position: absolute;
+            bottom: -10px;
+            left: 10%;
+            width: 80%;
+            height: 4px;
+            background: linear-gradient(90deg, #6a11cb, #2575fc);
+            border-radius: 2px;
+        }
+
+        /* Сетка карточек товаров */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+            gap: 2.5rem;
+        }
+
+        /* Стили для карточки товара с красивыми рамками */
+        .product-card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+            transition: all 0.4s ease;
+            position: relative;
+            border: 2px solid transparent;
+            background-clip: padding-box;
+            cursor: pointer;
+        }
+
+        .product-card::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(135deg, #6a11cb, #2575fc, #ff6b6b, #ffcc00);
+            border-radius: 18px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        .product-card:hover::before {
+            opacity: 1;
+        }
+
+        /* При наведении меняем цвет текста на белый для лучшей читаемости */
+        .product-card:hover .product-title,
+        .product-card:hover .product-description,
+        .product-card:hover .product-price {
+            color: white;
+        }
+
+        /* Карусель изображений */
+        .carousel {
+            position: relative;
+            height: 240px;
+            overflow: hidden;
+            border-bottom: 1px solid #f0f0f0;
+        }
+
+        .carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .carousel-item {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            opacity: 0;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+        }
+
+        .carousel:hover .carousel-control {
+            opacity: 1;
+        }
+
+        .carousel-control:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .carousel-control.prev {
+            left: 15px;
+        }
+
+        .carousel-control.next {
+            right: 15px;
+        }
+
+        .carousel-indicators {
+            position: absolute;
+            bottom: 15px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .indicator {
+            width: 10px;
+            height: 10px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        /* Информация о товаре */
+        .product-info {
+            padding: 1.8rem;
+        }
+
+        .product-title {
+            font-size: 1.4rem;
+            margin-bottom: 0.8rem;
+            color: #2c3e50;
+            font-weight: 600;
+            transition: color 0.4s ease;
+        }
+
+        .product-description {
+            color: #5a6c7d;
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+            line-height: 1.5;
+            transition: color 0.4s ease;
+        }
+
+        .product-price {
+            font-size: 1.7rem;
+            font-weight: 700;
+            color: #6a11cb;
+            margin-bottom: 1.5rem;
+            display: flex;
+            align-items: center;
+            transition: color 0.4s ease;
+        }
+
+        .product-price::before {
+            content: "₽";
+            font-size: 1.4rem;
+            margin-right: 5px;
+        }
+
+        /* Кнопка покупки */
+        .buy-btn {
+            display: block;
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(106, 17, 203, 0.3);
+        }
+
+        .buy-btn:hover {
+            background: linear-gradient(135deg, #5a0db5 0%, #1c68e8 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        /* Контакты */
+        .contacts {
+            display: none;
+            padding: 1.8rem;
+            background: #f8f9fa;
+            border-top: 1px solid #eaeaea;
+            animation: fadeIn 0.5s ease;
+        }
+
+        .contacts.show {
+            display: block;
+        }
+
+        .contacts-title {
+            font-size: 1.1rem;
+            margin-bottom: 1.2rem;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+
+        .contact-links {
+            display: flex;
+            gap: 1rem;
+        }
+
+        .contact-link {
+            display: flex;
+            align-items: center;
+            padding: 12px 18px;
+            background: white;
+            border-radius: 10px;
+            text-decoration: none;
+            color: #333;
+            box-shadow: 0 3px 8px rgba(0, 0, 0, 0.08);
+            transition: all 0.3s ease;
+            flex: 1;
+            justify-content: center;
+            font-weight: 500;
+        }
+
+        .contact-link:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.1);
+        }
+
+        .contact-link.telegram {
+            background: #0088cc;
+            color: white;
+        }
+
+        .contact-link.whatsapp {
+            background: #25D366;
+            color: white;
+        }
+
+        .contact-link i {
+            margin-right: 8px;
+            font-size: 1.3rem;
+        }
+
+        /* Футер */
+        footer {
+            background: linear-gradient(135deg, #2c3e50 0%, #34495e 100%);
+            color: white;
+            padding: 3rem 0 2rem;
+            text-align: center;
+        }
+
+        .footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .footer-logo {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+        }
+
+        .footer-logo i {
+            color: #ffcc00;
+        }
+
+        .copyright {
+            margin-top: 1.5rem;
+            color: #bdc3c7;
+            font-size: 0.9rem;
+        }
+
+        /* Декоративные элементы */
+        .decoration {
+            position: absolute;
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.1);
+            z-index: 0;
+        }
+
+        .dec-1 {
+            top: 10%;
+            left: 5%;
+            width: 80px;
+            height: 80px;
+        }
+
+        .dec-2 {
+            bottom: 15%;
+            right: 7%;
+            width: 120px;
+            height: 120px;
+        }
+
+        /* Анимации */
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+
+        /* Модальное окно для увеличенного просмотра */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            overflow: auto;
+            background-color: rgba(0,0,0,0.8);
+            animation: fadeIn 0.3s;
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 0;
+            border-radius: 16px;
+            width: 90%;
+            max-width: 800px;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+            position: relative;
+            animation: slideIn 0.3s;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-50px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .close-modal {
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            color: #aaa;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+            z-index: 1001;
+            background: rgba(255,255,255,0.8);
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .close-modal:hover {
+            color: #333;
+            background: white;
+            transform: scale(1.1);
+        }
+
+        .modal-carousel {
+            height: 400px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .modal-carousel-inner {
+            display: flex;
+            transition: transform 0.5s ease;
+            height: 100%;
+        }
+
+        .modal-carousel-item {
+            min-width: 100%;
+            height: 100%;
+        }
+
+        .modal-carousel-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: contain;
+            background: #f8f9fa;
+        }
+
+        .modal-carousel-control {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            box-shadow: 0 2px 5px rgba(0, 0, 0, 0.2);
+            font-size: 1.2rem;
+            z-index: 10;
+        }
+
+        .modal-carousel-control:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.1);
+        }
+
+        .modal-carousel-control.prev {
+            left: 20px;
+        }
+
+        .modal-carousel-control.next {
+            right: 20px;
+        }
+
+        .modal-carousel-indicators {
+            position: absolute;
+            bottom: 20px;
+            left: 0;
+            right: 0;
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+        }
+
+        .modal-indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.6);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+
+        .modal-indicator.active {
+            background: white;
+            transform: scale(1.2);
+        }
+
+        .modal-product-info {
+            padding: 2rem;
+        }
+
+        .modal-product-title {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #2c3e50;
+        }
+
+        .modal-product-description {
+            color: #5a6c7d;
+            margin-bottom: 1.5rem;
+            font-size: 1.1rem;
+            line-height: 1.6;
+        }
+
+        .modal-product-price {
+            font-size: 2rem;
+            font-weight: 700;
+            color: #6a11cb;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-buy-btn {
+            display: block;
+            width: 100%;
+            padding: 16px;
+            background: linear-gradient(135deg, #6a11cb 0%, #2575fc 100%);
+            color: white;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 10px rgba(106, 17, 203, 0.3);
+        }
+
+        .modal-buy-btn:hover {
+            background: linear-gradient(135deg, #5a0db5 0%, #1c68e8 100%);
+            transform: translateY(-3px);
+            box-shadow: 0 6px 15px rgba(106, 17, 203, 0.4);
+        }
+
+        /* Адаптивность */
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2.2rem;
+            }
+            
+            .products-grid {
+                grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            }
+            
+            .contact-links {
+                flex-direction: column;
+            }
+            
+            .hero {
+                padding: 3rem 0;
+            }
+            
+            .products-section {
+                padding: 3rem 0;
+            }
+            
+            .modal-content {
+                width: 95%;
+                margin: 10% auto;
+            }
+            
+            .modal-carousel {
+                height: 300px;
+            }
+            
+            .modal-carousel-control {
+                width: 40px;
+                height: 40px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Хедер сайта -->
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">
+                    <i class="fas fa-book-open"></i>
+                    <span>Lianta.rus.shop</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Главный баннер -->
+    <section class="hero">
+        <div class="decoration dec-1"></div>
+        <div class="decoration dec-2"></div>
+        <div class="container">
+            <h1>Учебные материалы по русскому языку</h1>
+            <p>Материалы для подготовки к ЕГЭ, ОГЭ, ВПР и повышения грамотности.</p>
+            <a href="#products" class="cta-button">Смотреть товары</a>
+        </div>
+    </section>
+
+    <!-- Секция с товарами -->
+    <section class="products-section" id="products">
+        <div class="container">
+            <h2 class="section-title">Наши товары</h2>
+            
+            <div class="products-grid">
+                <!-- КАРТОЧКА ТОВАРА 1 -->
+                <div class="product-card" onclick="openModal(0)">
+                    <div class="carousel" id="carousel1">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://i.postimg.cc/TY1G6zd1/1.jpg" alt="Сборник заданий ОБЗ ОГЭ - Обложка">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.postimg.cc/Pr0qFXWh/2.jpg" alt="Сборник заданий ОБЗ ОГЭ - Внутренние страницы">
+                            </div>
+                        </div>
+                        <button class="carousel-control prev" onclick="event.stopPropagation(); moveCarousel('carousel1', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-control next" onclick="event.stopPropagation(); moveCarousel('carousel1', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="carousel-indicators">
+                            <div class="indicator active" onclick="event.stopPropagation(); setCarouselSlide('carousel1', 0)"></div>
+                            <div class="indicator" onclick="event.stopPropagation(); setCarouselSlide('carousel1', 1)"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-info">
+                        <h3 class="product-title">Сборник заданий ОБЗ ОГЭ</h3>
+                        <p class="product-description">
+                            В сборнике все 65 вариантов заданий 2 и 3 ОБЗ ОГЭ.  
+                            Удобный для занятий онлайн формат.
+                            Платформа Genially.
+                        </p>
+                        <div class="product-price">1200</div>
+                        <button class="buy-btn" onclick="event.stopPropagation(); toggleContacts(this)">Купить</button>
+                    </div>
+                    
+                    <div class="contacts">
+                        <h4 class="contacts-title">Свяжитесь со мной для покупки:</h4>
+                        <div class="contact-links">
+                            <a href="https://t.me/lianta8592" class="contact-link telegram" target="_blank">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </a>
+                            <a href="https://wa.me/79835049710" class="contact-link whatsapp" target="_blank">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- КАРТОЧКА ТОВАРА 2 -->
+                <div class="product-card" onclick="openModal(1)">
+                    <div class="carousel" id="carousel2">
+                        <div class="carousel-inner">
+                            <div class="carousel-item active">
+                                <img src="https://i.postimg.cc/CMXZ9s03/3.jpg" alt="Сборник по лжевводным словам - Обложка">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.postimg.cc/7PdXHRSy/4.jpg" alt="Сборник по лжевводным словам - Страница 1">
+                            </div>
+                            <div class="carousel-item">
+                                <img src="https://i.postimg.cc/J7kZqzHZ/5.jpg" alt="Сборник по лжевводным словам - Страница 2">
+                            </div>
+                        </div>
+                        <button class="carousel-control prev" onclick="event.stopPropagation(); moveCarousel('carousel2', -1)">
+                            <i class="fas fa-chevron-left"></i>
+                        </button>
+                        <button class="carousel-control next" onclick="event.stopPropagation(); moveCarousel('carousel2', 1)">
+                            <i class="fas fa-chevron-right"></i>
+                        </button>
+                        <div class="carousel-indicators">
+                            <div class="indicator active" onclick="event.stopPropagation(); setCarouselSlide('carousel2', 0)"></div>
+                            <div class="indicator" onclick="event.stopPropagation(); setCarouselSlide('carousel2', 1)"></div>
+                            <div class="indicator" onclick="event.stopPropagation(); setCarouselSlide('carousel2', 2)"></div>
+                        </div>
+                    </div>
+                    
+                    <div class="product-info">
+                        <h3 class="product-title">Сборник по лжевводным словам</h3>
+                        <p class="product-description">
+                            Зачем крылатому кабриолет? А как иначе вывезти такое количество лжевводных слов?
+                            Платформы Genially, BookWidgets.
+                        </p>
+                        <div class="product-price">800</div>
+                        <button class="buy-btn" onclick="event.stopPropagation(); toggleContacts(this)">Купить</button>
+                    </div>
+                    
+                    <div class="contacts">
+                        <h4 class="contacts-title">Свяжитесь со мной для покупки:</h4>
+                        <div class="contact-links">
+                            <a href="https://t.me/lianta8592" class="contact-link telegram" target="_blank">
+                                <i class="fab fa-telegram"></i> Telegram
+                            </a>
+                            <a href="https://wa.me/79835049710" class="contact-link whatsapp" target="_blank">
+                                <i class="fab fa-whatsapp"></i> WhatsApp
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Футер -->
+    <footer>
+        <div class="container">
+            <div class="footer-content">
+                <div class="logo footer-logo">
+                    <i class="fas fa-book-open"></i>
+                    <span>Lianta.rus.shop</span>
+                </div>
+                <p>Качественные учебные материалы по русскому языку</p>
+                <p class="copyright">&copy; 2023 Lianta.rus.shop. Все права защищены.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Модальное окно для увеличенного просмотра -->
+    <div id="productModal" class="modal">
+        <div class="modal-content">
+            <span class="close-modal" onclick="closeModal()">&times;</span>
+            <div class="modal-carousel">
+                <div class="modal-carousel-inner" id="modalCarouselInner">
+                    <!-- Изображения будут добавляться динамически -->
+                </div>
+                <button class="modal-carousel-control prev" onclick="moveModalCarousel(-1)">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="modal-carousel-control next" onclick="moveModalCarousel(1)">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                <div class="modal-carousel-indicators" id="modalIndicators">
+                    <!-- Индикаторы будут добавляться динамически -->
+                </div>
+            </div>
+            <div class="modal-product-info">
+                <h3 class="modal-product-title" id="modalTitle"></h3>
+                <p class="modal-product-description" id="modalDescription"></p>
+                <div class="modal-product-price" id="modalPrice"></div>
+                <button class="modal-buy-btn" onclick="toggleModalContacts()">Купить</button>
+                <div class="contacts" id="modalContacts">
+                    <h4 class="contacts-title">Свяжитесь со мной для покупки:</h4>
+                    <div class="contact-links">
+                        <a href="https://t.me/lianta8592" class="contact-link telegram" target="_blank">
+                            <i class="fab fa-telegram"></i> Telegram
+                        </a>
+                        <a href="https://wa.me/79835049710" class="contact-link whatsapp" target="_blank">
+                            <i class="fab fa-whatsapp"></i> WhatsApp
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Данные о товарах
+        const products = [
+            {
+                title: "Сборник заданий ОБЗ ОГЭ",
+                description: "В сборнике все 65 вариантов заданий 2 и 3 ОБЗ ОГЭ. Удобный для занятий онлайн формат. Платформа Genially.",
+                price: "1200",
+                images: [
+                    "https://i.postimg.cc/TY1G6zd1/1.jpg",
+                    "https://i.postimg.cc/Pr0qFXWh/2.jpg"
+                ]
+            },
+            {
+                title: "Сборник по лжевводным словам",
+                description: "Зачем крылатому кабриолет? А как иначе вывезти такое количество лжевводных слов? Платформы Genially, BookWidgets.",
+                price: "800",
+                images: [
+                    "https://i.postimg.cc/CMXZ9s03/3.jpg",
+                    "https://i.postimg.cc/7PdXHRSy/4.jpg",
+                    "https://i.postimg.cc/J7kZqzHZ/5.jpg"
+                ]
+            }
+        ];
+
+        // Переменные для управления модальной каруселью
+        let currentModalProductIndex = 0;
+        let currentModalImageIndex = 0;
+
+        // Функция для открытия модального окна
+        function openModal(productIndex) {
+            const product = products[productIndex];
+            const modal = document.getElementById('productModal');
+            const modalCarouselInner = document.getElementById('modalCarouselInner');
+            const modalIndicators = document.getElementById('modalIndicators');
+            const modalTitle = document.getElementById('modalTitle');
+            const modalDescription = document.getElementById('modalDescription');
+            const modalPrice = document.getElementById('modalPrice');
+            
+            // Сохраняем индекс текущего товара
+            currentModalProductIndex = productIndex;
+            currentModalImageIndex = 0;
+            
+            // Очищаем карусель и индикаторы
+            modalCarouselInner.innerHTML = '';
+            modalIndicators.innerHTML = '';
+            
+            // Добавляем изображения в карусель
+            product.images.forEach((image, index) => {
+                const carouselItem = document.createElement('div');
+                carouselItem.className = 'modal-carousel-item';
+                if (index === 0) carouselItem.classList.add('active');
+                
+                const img = document.createElement('img');
+                img.src = image;
+                img.alt = product.title + ' - изображение ' + (index + 1);
+                carouselItem.appendChild(img);
+                modalCarouselInner.appendChild(carouselItem);
+                
+                // Добавляем индикаторы
+                const indicator = document.createElement('div');
+                indicator.className = 'modal-indicator';
+                if (index === 0) indicator.classList.add('active');
+                indicator.onclick = () => setModalCarouselSlide(index);
+                modalIndicators.appendChild(indicator);
+            });
+            
+            // Заполняем информацию о товаре
+            modalTitle.textContent = product.title;
+            modalDescription.textContent = product.description;
+            modalPrice.textContent = product.price + ' ₽';
+            
+            // Скрываем контакты в модальном окне
+            document.getElementById('modalContacts').style.display = 'none';
+            
+            // Показываем модальное окно
+            modal.style.display = 'block';
+            
+            // Обновляем позицию карусели
+            updateModalCarouselPosition();
+        }
+
+        // Функция для закрытия модального окна
+        function closeModal() {
+            document.getElementById('productModal').style.display = 'none';
+        }
+
+        // Функция для перемещения модальной карусели
+        function moveModalCarousel(direction) {
+            const product = products[currentModalProductIndex];
+            const totalImages = product.images.length;
+            
+            // Вычисляем новый индекс
+            currentModalImageIndex += direction;
+            
+            // Проверяем границы
+            if (currentModalImageIndex >= totalImages) {
+                currentModalImageIndex = 0;
+            } else if (currentModalImageIndex < 0) {
+                currentModalImageIndex = totalImages - 1;
+            }
+            
+            // Обновляем карусель
+            updateModalCarouselPosition();
+            updateModalIndicators();
+        }
+
+        // Функция для установки конкретного слайда модальной карусели
+        function setModalCarouselSlide(slideIndex) {
+            currentModalImageIndex = slideIndex;
+            updateModalCarouselPosition();
+            updateModalIndicators();
+        }
+
+        // Функция для обновления позиции модальной карусели
+        function updateModalCarouselPosition() {
+            const modalCarouselInner = document.getElementById('modalCarouselInner');
+            modalCarouselInner.style.transform = `translateX(-${currentModalImageIndex * 100}%)`;
+        }
+
+        // Функция для обновления индикаторов модальной карусели
+        function updateModalIndicators() {
+            const indicators = document.querySelectorAll('.modal-indicator');
+            indicators.forEach((indicator, index) => {
+                if (index === currentModalImageIndex) {
+                    indicator.classList.add('active');
+                } else {
+                    indicator.classList.remove('active');
+                }
+            });
+        }
+
+        // Закрытие модального окна при клике вне его
+        window.onclick = function(event) {
+            const modal = document.getElementById('productModal');
+            if (event.target === modal) {
+                closeModal();
+            }
+        }
+
+        // Обработчики для клавиатуры
+        document.addEventListener('keydown', function(event) {
+            const modal = document.getElementById('productModal');
+            if (modal.style.display === 'block') {
+                if (event.key === 'Escape') {
+                    closeModal();
+                } else if (event.key === 'ArrowRight') {
+                    moveModalCarousel(1);
+                } else if (event.key === 'ArrowLeft') {
+                    moveModalCarousel(-1);
+                }
+            }
+        });
+
+        // Функция для показа/скрытия контактов в модальном окне
+        function toggleModalContacts() {
+            const contacts = document.getElementById('modalContacts');
+            if (contacts.style.display === 'block') {
+                contacts.style.display = 'none';
+            } else {
+                contacts.style.display = 'block';
+            }
+        }
+
+        // Функция для переключения карусели в карточках
+        function moveCarousel(carouselId, direction) {
+            const carousel = document.getElementById(carouselId);
+            const inner = carousel.querySelector('.carousel-inner');
+            const items = carousel.querySelectorAll('.carousel-item');
+            const indicators = carousel.querySelectorAll('.indicator');
+            
+            // Находим текущий активный слайд
+            let activeIndex = 0;
+            items.forEach((item, index) => {
+                if (item.classList.contains('active')) {
+                    activeIndex = index;
+                }
+            });
+            
+            // Вычисляем новый индекс
+            let newIndex = activeIndex + direction;
+            
+            // Проверяем границы
+            if (newIndex < 0) {
+                newIndex = items.length - 1;
+            } else if (newIndex >= items.length) {
+                newIndex = 0;
+            }
+            
+            // Обновляем активный слайд
+            items[activeIndex].classList.remove('active');
+            items[newIndex].classList.add('active');
+            
+            // Обновляем индикаторы
+            indicators[activeIndex].classList.remove('active');
+            indicators[newIndex].classList.add('active');
+            
+            // Перемещаем карусель
+            inner.style.transform = `translateX(-${newIndex * 100}%)`;
+        }
+        
+        // Функция для установки конкретного слайда карусели
+        function setCarouselSlide(carouselId, slideIndex) {
+            const carousel = document.getElementById(carouselId);
+            const inner = carousel.querySelector('.carousel-inner');
+            const items = carousel.querySelectorAll('.carousel-item');
+            const indicators = carousel.querySelectorAll('.indicator');
+            
+            // Убираем активный класс у всех слайдов и индикаторов
+            items.forEach(item => item.classList.remove('active'));
+            indicators.forEach(indicator => indicator.classList.remove('active'));
+            
+            // Устанавливаем активный класс выбранному слайду и индикатору
+            items[slideIndex].classList.add('active');
+            indicators[slideIndex].classList.add('active');
+            
+            // Перемещаем карусель
+            inner.style.transform = `translateX(-${slideIndex * 100}%)`;
+        }
+        
+        // Функция для показа/скрытия контактов
+        function toggleContacts(button) {
+            const card = button.closest('.product-card');
+            const contacts = card.querySelector('.contacts');
+            
+            // Закрываем все открытые контакты
+            document.querySelectorAll('.contacts.show').forEach(openContacts => {
+                if (openContacts !== contacts) {
+                    openContacts.classList.remove('show');
+                }
+            });
+            
+            // Переключаем текущие контакты
+            contacts.classList.toggle('show');
+        }
+    </script>
+</body>
+</html>
